@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Device Fingerprint Test</title>
+</head>
+<body>
+<h2>Device Fingerprint Test</h2>
+
+<script>
+async function collectFingerprint() {
+    const fingerprint = {
+        userAgent: navigator.userAgent,
+        platform: navigator.platform,
+        language: navigator.language,
+        screenWidth: screen.width,
+        screenHeight: screen.height,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        cpuCores: navigator.hardwareConcurrency,
+        memory: navigator.deviceMemory,
+        colorDepth: screen.colorDepth
+    };
+
+    const response = await fetch("/collect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(fingerprint)
+    });
+
+    const result = await response.json();
+    document.body.innerHTML += "<pre>" + JSON.stringify(result, null, 2) + "</pre>";
+}
+
+collectFingerprint();
+</script>
+
+</body>
+</html>
